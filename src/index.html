@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>.avatar 头像组件 · 使用文档</title>
+
+  <!-- 被演示的组件本体 -->
+  <link rel="stylesheet" href="avatar.css">
+
+  <!-- 仅用于这份文档页面的排版样式，与组件本身无关 -->
+  <style>
+    :root {
+      --doc-fg: #1e293b;
+      --doc-muted: #64748b;
+      --doc-border: #e2e8f0;
+      --doc-bg: #f8fafc;
+      --doc-card: #ffffff;
+      --doc-code-bg: #0f172a;
+      --doc-accent: #2563eb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--doc-fg);
+      background: var(--doc-bg);
+      line-height: 1.6;
+    }
+    .wrap { max-width: 880px; margin: 0 auto; padding: 48px 24px 96px; }
+    header.page-head { margin-bottom: 40px; }
+    header.page-head h1 {
+      font-size: 2rem; margin: 0 0 8px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    header.page-head h1 code {
+      font-size: 1.4rem; color: var(--doc-accent);
+      background: #eff6ff; padding: 2px 10px; border-radius: 6px;
+    }
+    header.page-head p { color: var(--doc-muted); margin: 0; font-size: 1.05rem; }
+
+    section { margin: 40px 0; }
+    section > h2 {
+      font-size: 1.35rem; margin: 0 0 4px;
+      padding-bottom: 8px; border-bottom: 2px solid var(--doc-border);
+    }
+    section > .lead { color: var(--doc-muted); margin: 8px 0 20px; }
+
+    /* 演示卡片 */
+    .demo {
+      background: var(--doc-card);
+      border: 1px solid var(--doc-border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, .04);
+    }
+    .demo__preview {
+      padding: 28px;
+      display: flex; flex-wrap: wrap; align-items: flex-end; gap: 28px;
+    }
+    .demo__preview.center { align-items: center; }
+    .sample { text-align: center; }
+    .sample .label {
+      display: block; margin-top: 10px;
+      font-size: .8rem; color: var(--doc-muted);
+    }
+
+    /* 代码块 */
+    pre {
+      margin: 0;
+      background: var(--doc-code-bg);
+      color: #e2e8f0;
+      padding: 18px 20px;
+      overflow-x: auto;
+      font-size: .86rem;
+      line-height: 1.55;
+    }
+    pre code {
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    }
+    .demo pre { border-top: 1px solid #1e293b; border-radius: 0; }
+    p code, td code, li code {
+      background: #eef2f7; color: #be185d;
+      padding: 1px 6px; border-radius: 4px;
+      font-size: .9em;
+      font-family: "SFMono-Regular", Consolas, Menlo, monospace;
+    }
+
+    /* 参考表格 */
+    table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+    th, td {
+      text-align: left; padding: 10px 12px;
+      border-bottom: 1px solid var(--doc-border); vertical-align: top;
+    }
+    thead th { background: #f1f5f9; font-weight: 600; }
+    tbody tr:last-child td { border-bottom: none; }
+
+    .note {
+      background: #eff6ff; border-left: 4px solid var(--doc-accent);
+      padding: 12px 16px; border-radius: 0 8px 8px 0;
+      color: #1e3a8a; font-size: .92rem; margin-top: 16px;
+    }
+    footer.page-foot {
+      margin-top: 64px; padding-top: 20px;
+      border-top: 1px solid var(--doc-border);
+      color: var(--doc-muted); font-size: .85rem; text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <header class="page-head">
+      <h1><code>.avatar</code> 头像组件</h1>
+      <p>圆形裁剪 · 三种尺寸（sm / md / lg）· 带白色边框的在线状态指示点。本页所有示例均由 <code>avatar.css</code> 实时渲染。</p>
+    </header>
+
+    <!-- ============================================================== -->
+    <!-- 快速开始                                                        -->
+    <!-- ============================================================== -->
+    <section id="quick-start">
+      <h2>快速开始</h2>
+      <p class="lead">引入样式表后，用一个根元素 <code>.avatar</code> 包住头像图片 <code>.avatar__img</code> 即可。</p>
+      <div class="demo">
+        <div class="demo__preview center">
+          <span class="avatar avatar--md">
+            <img class="avatar__img" alt="示例用户"
+              src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Crect%20width='100'%20height='100'%20fill='%2393c5fd'/%3E%3Ccircle%20cx='50'%20cy='40'%20r='18'%20fill='%23fff'/%3E%3Cpath%20d='M18%2092c0-19%2014-30%2032-30s32%2011%2032%2030'%20fill='%23fff'/%3E%3C/svg%3E">
+          </span>
+        </div>
+        <pre><code>&lt;!-- 1. 在 &lt;head&gt; 中引入样式 --&gt;
+&lt;link rel="stylesheet" href="avatar.css"&gt;
+
+&lt;!-- 2. 使用组件 --&gt;
+&lt;span class="avatar avatar--md"&gt;
+  &lt;img class="avatar__img" src="user.jpg" alt="示例用户"&gt;
+&lt;/span&gt;</code></pre>
+      </div>
+      <div class="note">
+        根元素用 <code>&lt;span&gt;</code>（行内元素）或 <code>&lt;div&gt;</code> 都可以。<code>.avatar</code> 自身已是 <code>position: relative</code>，为状态点提供定位上下文。
+      </div>
+    </section>
+
+    <!-- ============================================================== -->
+    <!-- 圆形裁剪                                                        -->
+    <!-- ============================================================== -->
+    <section id="cropping">
+      <h2>圆形裁剪</h2>
+      <p class="lead">图片由 <code>.avatar__img</code> 负责裁剪：<code>border-radius: 50%</code> 切成正圆，<code>object-fit: cover</code> 等比填满并居中裁切——无论原图是宽图、长图还是正方形，都不会被拉伸变形。</p>
+      <div class="demo">
+        <div class="demo__preview">
+          <div class="sample">
+            <span class="avatar avatar--lg">
+              <img class="avatar__img" alt="宽图裁剪示例"
+                src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20160%2090'%3E%3Crect%20width='160'%20height='90'%20fill='%23fca5a5'/%3E%3Crect%20x='10'%20y='10'%20width='140'%20height='70'%20fill='none'%20stroke='%23fff'%20stroke-width='4'/%3E%3Ctext%20x='80'%20y='52'%20font-size='16'%20fill='%23fff'%20text-anchor='middle'%20font-family='sans-serif'%3E16:9%3C/text%3E%3C/svg%3E">
+            </span>
+            <span class="label">宽图 → 居中裁圆</span>
+          </div>
+          <div class="sample">
+            <span class="avatar avatar--lg">
+              <img class="avatar__img" alt="长图裁剪示例"
+                src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2090%20160'%3E%3Crect%20width='90'%20height='160'%20fill='%2386efac'/%3E%3Crect%20x='10'%20y='10'%20width='70'%20height='140'%20fill='none'%20stroke='%23fff'%20stroke-width='4'/%3E%3Ctext%20x='45'%20y='86'%20font-size='14'%20fill='%23fff'%20text-anchor='middle'%20font-family='sans-serif'%3E9:16%3C/text%3E%3C/svg%3E">
+            </span>
+            <span class="label">长图 → 居中裁圆</span>
+          </div>
+          <div class="sample">
+            <span class="avatar avatar--lg">
+              <img class="avatar__img" alt="方图裁剪示例"
+                src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Crect%20width='100'%20height='100'%20fill='%23c4b5fd'/%3E%3Crect%20x='10'%20y='10'%20width='80'%20height='80'%20fill='none'%20stroke='%23fff'%20stroke-width='4'/%3E%3Ctext%20x='50'%20y='56'%20font-size='14'%20fill='%23fff'%20text-anchor='middle'%20font-family='sans-serif'%3E1:1%3C/text%3E%3C/svg%3E">
+            </span>
+            <span class="label">方图 → 完整呈现</span>
+          </div>
+        </div>
+        <pre><code>&lt;span class="avatar avatar--lg"&gt;
+  &lt;img class="avatar__img" src="any-ratio.jpg" alt="头像"&gt;
+&lt;/span&gt;</code></pre>
+      </div>
+    </section>
+
+    <!-- ============================================================== -->
+    <!-- 尺寸变体                                                        -->
+    <!-- ============================================================== -->
+    <section id="sizes">
+      <h2>尺寸变体</h2>
+      <p class="lead">在 <code>.avatar</code> 上追加尺寸修饰类。状态点的大小与描边宽度会随尺寸自动协调。</p>
+      <div class="demo">
+        <div class="demo__preview">
+          <div class="sample">
+            <span class="avatar avatar--sm">
+              <img class="avatar__img" alt="小号头像"
+                src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Crect%20width='100'%20height='100'%20fill='%2393c5fd'/%3E%3Ccircle%20cx='50'%20cy='40'%20r='18'%20fill='%23fff'/%3E%3Cpath%20d='M18%2092c0-19%2014-30%2032-30s32%2011%2032%2030'%20fill='%23fff'/%3E%3C/svg%3E">
+            </span>
+            <span class="label">sm · 32px</span>
+          </div>
+          <div class="sample">
+            <span class="avatar avatar--md">
+              <img class="avatar__img" alt="中号头像"
+                src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Crect%20width='100'%20height='100'%20fill='%2393c5fd'/%3E%3Ccircle%20cx='50'%20cy='40'%20r='18'%20fill='%23fff'/%3E%3Cpath%20d='M18%2092c0-19%2014-30%2032-30s32%2011%2032%2030'%20fill='%23fff'/%3E%3C/svg%3E">
+            </span>
+            <span class="label">md · 48px（默认）</span>
+          </div>
+          <div class="sample">
+            <span class="avatar avatar--lg">
+              <img class="avatar__img" alt="大号头像"
+                src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Crect%20width='100'%20height='100'%20fill='%2393c5fd'/%3E%3Ccircle%20cx='50'%20cy='40'%20r='18'%20fill='%23fff'/%3E%3Cpath%20d='M18%2092c0-19%2014-30%2032-30s32%2011%2032%2030'%20fill='%23fff'/%3E%3C/svg%3E">
+            </span>
+            <span class="label">lg · 64px</span>
+          </div>
+        </div>
+        <pre><code>&lt;span class="avatar avatar--sm"&gt; ... &lt;/span&gt;  &lt;!-- 32px --&gt;
+&lt;span class="avatar avatar--md"&gt; ... &lt;/span&gt;  &lt;!-- 48px，默认 --&gt;
+&lt;span class="avatar avatar--lg"&gt; ... &lt;/span&gt;  &lt;!-- 64px --&gt;</code></pre>
+      </div>
+      <div class="note">
+        不写尺寸类时（仅 <code>class="avatar"</code>）等同于 <code>md</code>。需要自定义尺寸时，可在元素上覆盖 CSS 变量，例如 <code>style="--avatar-size:96px; --avatar-status-size:22px;"</code>。
+      </div>
+    </section>
+
+    <!-- ============================================================== -->
+    <!-- 状态指示器                                                      -->
+    <!-- ============================================================== -->
+    <section id="status">
+      <h2>在线状态指示器</h2>
+      <p class="lead">在 <code>.avatar</code> 内部、<code>.avatar__img</code> 之后追加一个 <code>.avatar__status</code> 元素，并叠加状态修饰类。圆点自带白色描边，使其在任意头像上都清晰可辨。</p>
+      <div class="demo">
+        <div class="demo__preview">
+          <div class="sample">
+            <span class="avatar avatar--lg">
+              <img class="avatar__img" alt="在线用户"
+                src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Crect%20width='100'%20height='100'%20fill='%2393c5fd'/%3E%3Ccircle%20cx='50'%20cy='40'%20r='18'%20fill='%23fff'/%3E%3Cpath%20d='M18%2092c0-19%2014-30%2032-30s32%2011%2032%2030'%20fill='%23fff'/%3E%3C/svg%3E">
+              <span class="avatar__status avatar__status--online"></span>
+            </span>
+            <span class="label">在线 · 绿点</span>
+          </div>
+          <div class="sample">
+            <span class="avatar avatar--lg">
+              <img class="avatar__img" alt="离线用户"
+                src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Crect%20width='100'%20height='100'%20fill='%23cbd5e1'/%3E%3Ccircle%20cx='50'%20cy='40'%20r='18'%20fill='%23fff'/%3E%3Cpath%20d='M18%2092c0-19%2014-30%2032-30s32%2011%2032%2030'%20fill='%23fff'/%3E%3C/svg%3E">
+              <span class="avatar__status avatar__status--offline"></span>
+            </span>
+            <span class="label">离线 · 灰点</span>
+          </div>
+        </div>
+        <pre><code>&lt;!-- 在线：绿点 --&gt;
+&lt;span class="avatar avatar--lg"&gt;
+  &lt;img class="avatar__img" src="user.jpg" alt="在线用户"&gt;
+  &lt;span class="avatar__status avatar__status--online"&gt;&lt;/span&gt;
+&lt;/span&gt;
+
+&lt;!-- 离线：灰点 --&gt;
+&lt;span class="avatar avatar--lg"&gt;
+  &lt;img class="avatar__img" src="user.jpg" alt="离线用户"&gt;
+  &lt;span class="avatar__status avatar__status--offline"&gt;&lt;/span&gt;
+&lt;/span&gt;</code></pre>
+      </div>
+      <div class="note">
+        状态点固定显示在右下角。<code>.avatar__status</code> 单独使用（不带 online/offline）时默认显示为灰色离线态。
+      </div>
+    </section>
+
+    <!-- ============================================================== -->
+    <!-- 组合示例                                                        -->
+    <!-- ============================================================== -->
+    <section id="combined">
+      <h2>组合示例</h2>
+      <p class="lead">尺寸 × 状态可自由组合。下方为三种尺寸搭配在线状态的效果。</p>
+      <div class="demo">
+        <div class="demo__preview">
+          <div class="sample">
+            <span class="avatar avatar--sm">
+              <img class="avatar__img" alt="小号在线"
+                src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Crect%20width='100'%20height='100'%20fill='%23fcd34d'/%3E%3Ccircle%20cx='50'%20cy='40'%20r='18'%20fill='%23fff'/%3E%3Cpath%20d='M18%2092c0-19%2014-30%2032-30s32%2011%2032%2030'%20fill='%23fff'/%3E%3C/svg%3E">
+              <span class="avatar__status avatar__status--online"></span>
+            </span>
+            <span class="label">sm + 在线</span>
+          </div>
+          <div class="sample">
+            <span class="avatar avatar--md">
+              <img class="avatar__img" alt="中号离线"
+                src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Crect%20width='100'%20height='100'%20fill='%23f9a8d4'/%3E%3Ccircle%20cx='50'%20cy='40'%20r='18'%20fill='%23fff'/%3E%3Cpath%20d='M18%2092c0-19%2014-30%2032-30s32%2011%2032%2030'%20fill='%23fff'/%3E%3C/svg%3E">
+              <span class="avatar__status avatar__status--offline"></span>
+            </span>
+            <span class="label">md + 离线</span>
+          </div>
+          <div class="sample">
+            <span class="avatar avatar--lg">
+              <img class="avatar__img" alt="大号在线"
+                src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Crect%20width='100'%20height='100'%20fill='%23a7f3d0'/%3E%3Ccircle%20cx='50'%20cy='40'%20r='18'%20fill='%23fff'/%3E%3Cpath%20d='M18%2092c0-19%2014-30%2032-30s32%2011%2032%2030'%20fill='%23fff'/%3E%3C/svg%3E">
+              <span class="avatar__status avatar__status--online"></span>
+            </span>
+            <span class="label">lg + 在线</span>
+          </div>
+        </div>
+        <pre><code>&lt;span class="avatar avatar--lg"&gt;
+  &lt;img class="avatar__img" src="user.jpg" alt="用户名"&gt;
+  &lt;span class="avatar__status avatar__status--online"&gt;&lt;/span&gt;
+&lt;/span&gt;</code></pre>
+      </div>
+    </section>
+
+    <!-- ============================================================== -->
+    <!-- Class 参考                                                      -->
+    <!-- ============================================================== -->
+    <section id="reference">
+      <h2>Class 参考</h2>
+      <p class="lead">组件全部 class 一览（命名遵循 BEM）。</p>
+      <table>
+        <thead>
+          <tr><th>Class</th><th>类型</th><th>说明</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>.avatar</code></td><td>根元素 (Block)</td><td>组件容器，必填。默认即 md 尺寸，并为状态点提供定位上下文。</td></tr>
+          <tr><td><code>.avatar__img</code></td><td>子元素 (Element)</td><td>头像图片，加在 <code>&lt;img&gt;</code> 上，负责圆形裁剪与等比裁切。</td></tr>
+          <tr><td><code>.avatar__status</code></td><td>子元素 (Element)</td><td>右下角状态点（带白色描边）。需与下面任一状态修饰类搭配。</td></tr>
+          <tr><td><code>.avatar--sm</code></td><td>修饰类 (Modifier)</td><td>小号，32px。</td></tr>
+          <tr><td><code>.avatar--md</code></td><td>修饰类 (Modifier)</td><td>中号，48px（默认尺寸）。</td></tr>
+          <tr><td><code>.avatar--lg</code></td><td>修饰类 (Modifier)</td><td>大号，64px。</td></tr>
+          <tr><td><code>.avatar__status--online</code></td><td>修饰类 (Modifier)</td><td>在线状态，绿色圆点。</td></tr>
+          <tr><td><code>.avatar__status--offline</code></td><td>修饰类 (Modifier)</td><td>离线状态，灰色圆点。</td></tr>
+        </tbody>
+      </table>
+
+      <h2 style="margin-top:36px;">可定制的 CSS 变量</h2>
+      <p class="lead">在任意作用域（<code>:root</code> 或单个元素）覆盖以下变量即可微调外观。</p>
+      <table>
+        <thead>
+          <tr><th>变量</th><th>默认值</th><th>作用</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>--avatar-size</code></td><td>48px</td><td>头像直径。</td></tr>
+          <tr><td><code>--avatar-status-size</code></td><td>12px</td><td>状态点彩色部分的直径。</td></tr>
+          <tr><td><code>--avatar-status-ring-width</code></td><td>2px</td><td>状态点白色描边宽度。</td></tr>
+          <tr><td><code>--avatar-status-ring</code></td><td>#ffffff</td><td>描边颜色，建议与所在背景一致。</td></tr>
+          <tr><td><code>--avatar-status-online</code></td><td>#22c55e</td><td>在线绿点颜色。</td></tr>
+          <tr><td><code>--avatar-status-offline</code></td><td>#9ca3af</td><td>离线灰点颜色。</td></tr>
+          <tr><td><code>--avatar-bg</code></td><td>#e2e8f0</td><td>图片加载前/失败时的占位背景色。</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ============================================================== -->
+    <!-- 完整 HTML 结构                                                   -->
+    <!-- ============================================================== -->
+    <section id="structure">
+      <h2>完整 HTML 结构</h2>
+      <p class="lead">把以上能力组合在一起的标准标记：</p>
+      <div class="demo">
+        <pre><code>&lt;span class="avatar avatar--md"&gt;        &lt;!-- 根元素 + 尺寸 --&gt;
+  &lt;img class="avatar__img"               &lt;!-- 圆形裁剪的图片 --&gt;
+       src="user.jpg" alt="用户名"&gt;
+  &lt;span class="avatar__status            &lt;!-- 状态点 --&gt;
+               avatar__status--online"&gt;&lt;/span&gt;
+&lt;/span&gt;</code></pre>
+      </div>
+    </section>
+
+    <footer class="page-foot">
+      <code>.avatar</code> 组件文档 · 样式来源 <code>avatar.css</code>
+    </footer>
+
+  </div>
+</body>
+</html>

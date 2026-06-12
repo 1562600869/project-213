@@ -1,0 +1,133 @@
+/* ==========================================================================
+   Avatar Component  (.avatar)
+   --------------------------------------------------------------------------
+   一个圆形头像组件，支持：
+     1. 圆形裁剪      —— 任意比例的图片都会被裁剪成正圆
+     2. 尺寸变体      —— .avatar--sm / .avatar--md / .avatar--lg
+     3. 状态指示器    —— 右下角带白色边框的小圆点（在线绿点 / 离线灰点）
+
+   推荐 HTML 结构：
+     <span class="avatar avatar--md">
+       <img class="avatar__img" src="..." alt="用户名">
+       <span class="avatar__status avatar__status--online"></span>
+     </span>
+
+   命名遵循 BEM：
+     .avatar            -> Block   （组件根元素）
+     .avatar__img       -> Element （头像图片）
+     .avatar__status    -> Element （状态指示点）
+     .avatar--md        -> Modifier（尺寸 / 变体）
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   主题变量
+   在 :root 上集中定义颜色与默认尺寸，方便统一调整或做主题切换。
+   -------------------------------------------------------------------------- */
+:root {
+  /* 头像默认背景（图片加载前/加载失败时可见） */
+  --avatar-bg: #e2e8f0;
+
+  /* 状态点颜色 */
+  --avatar-status-online: #22c55e; /* 绿色：在线 */
+  --avatar-status-offline: #9ca3af; /* 灰色：离线 */
+
+  /* 状态点白色描边的颜色——通常与页面背景一致，
+     让圆点看起来像是“浮”在头像之上。 */
+  --avatar-status-ring: #ffffff;
+
+  /* 默认尺寸（等同 .avatar--md） */
+  --avatar-size: 48px;
+  --avatar-status-size: 12px;
+  --avatar-status-ring-width: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   1. Block：.avatar
+   - position: relative  —— 作为状态点 (absolute) 的定位上下文
+   - 默认采用 md 尺寸；加尺寸修饰类即可覆盖
+   - overflow 保持 visible：圆形裁剪交给图片本身完成，
+     这样右下角的状态点（含描边）不会被裁掉
+   -------------------------------------------------------------------------- */
+.avatar {
+  position: relative;
+  display: inline-block;
+  width: var(--avatar-size);
+  height: var(--avatar-size);
+  border-radius: 50%;
+  background-color: var(--avatar-bg);
+  line-height: 0; /* 去掉 inline 图片底部的空隙 */
+  vertical-align: middle;
+  flex: none; /* 处于 flex 容器中时不被压缩变形 */
+}
+
+/* --------------------------------------------------------------------------
+   2. Element：.avatar__img —— 圆形裁剪的核心
+   - object-fit: cover  —— 等比填满容器并裁掉多余部分，
+     无论原图是宽图、长图还是正方形，都不会被拉伸变形
+   - border-radius: 50% —— 把图片裁成正圆
+   -------------------------------------------------------------------------- */
+.avatar__img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: 50%;
+  object-fit: cover; /* 关键：保持比例并居中裁剪 */
+  object-position: center;
+}
+
+/* --------------------------------------------------------------------------
+   3. 尺寸变体 Modifier
+   每个变体同时定义：头像尺寸、状态点尺寸、描边宽度，
+   保证状态点在不同尺寸下比例协调。
+   -------------------------------------------------------------------------- */
+
+/* 小号 */
+.avatar--sm {
+  --avatar-size: 32px;
+  --avatar-status-size: 8px;
+  --avatar-status-ring-width: 2px;
+}
+
+/* 中号（默认） */
+.avatar--md {
+  --avatar-size: 48px;
+  --avatar-status-size: 12px;
+  --avatar-status-ring-width: 2px;
+}
+
+/* 大号 */
+.avatar--lg {
+  --avatar-size: 64px;
+  --avatar-status-size: 16px;
+  --avatar-status-ring-width: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   4. Element：.avatar__status —— 状态指示点（带边框）
+   - 绝对定位在右下角
+   - width/height = 圆点彩色直径
+   - border       = 白色描边（默认 box-sizing 下，描边在尺寸之外，
+                    因此圆点彩色部分始终是 --avatar-status-size）
+   颜色由下面两个修饰类决定。
+   -------------------------------------------------------------------------- */
+.avatar__status {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: var(--avatar-status-size);
+  height: var(--avatar-status-size);
+  border-radius: 50%;
+  border: var(--avatar-status-ring-width) solid var(--avatar-status-ring);
+  background-color: var(--avatar-status-offline); /* 缺省按离线灰处理 */
+  box-sizing: content-box; /* 描边叠加在直径之外，避免吃掉彩色部分 */
+}
+
+/* 在线：绿点 */
+.avatar__status--online {
+  background-color: var(--avatar-status-online);
+}
+
+/* 离线：灰点 */
+.avatar__status--offline {
+  background-color: var(--avatar-status-offline);
+}
