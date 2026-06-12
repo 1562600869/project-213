@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Avatar 头像组件 — 使用文档</title>
+  <link rel="stylesheet" href="avatar.css" />
+  <style>
+    /* --- Page layout (demo only) --- */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: #1f2937;
+      background: #f9fafb;
+      line-height: 1.6;
+      padding: 2rem;
+    }
+    h1 { font-size: 1.75rem; margin-bottom: .25rem; }
+    h2 { font-size: 1.25rem; margin-top: 2.5rem; margin-bottom: .75rem; border-bottom: 1px solid #e5e7eb; padding-bottom: .35rem; }
+    p.desc { color: #6b7280; margin-bottom: 1rem; }
+    .demo-row { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    .demo-card {
+      background: #fff; border: 1px solid #e5e7eb; border-radius: 12px;
+      padding: 1.5rem; margin-bottom: 1.5rem;
+    }
+    code {
+      background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: .875rem;
+    }
+    pre {
+      background: #1f2937; color: #e5e7eb; padding: 1rem 1.25rem;
+      border-radius: 8px; overflow-x: auto; font-size: .85rem; line-height: 1.7;
+      margin-bottom: 1rem;
+    }
+    pre .tag  { color: #7dd3fc; }
+    pre .attr { color: #fbbf24; }
+    pre .val  { color: #86efac; }
+    pre .cmt  { color: #6b7280; font-style: italic; }
+    .label { font-size: .75rem; color: #6b7280; text-align: center; margin-top: .35rem; }
+    .demo-col { display: flex; flex-direction: column; align-items: center; }
+    .dark-bg { background: #1e293b; padding: 1rem 1.5rem; border-radius: 8px; display: flex; align-items: center; gap: 1.5rem; }
+  </style>
+</head>
+<body>
+
+<h1>Avatar 头像组件</h1>
+<p class="desc">圆形裁剪、尺寸变体与在线状态指示器的完整使用指南。</p>
+
+<!-- ========== 1. Basic Circle ========== -->
+<h2>1. 圆形裁剪（基础用法）</h2>
+<div class="demo-card">
+  <p class="desc">
+    使用 <code>.avatar</code> 基类自动将图片裁剪为圆形。
+    内部 <code>&lt;img&gt;</code> 会填充容器并通过 <code>object-fit: cover</code> 保持比例。
+  </p>
+  <div class="demo-row">
+    <div class="avatar avatar--md">
+      <img src="https://i.pravatar.cc/96?img=12" alt="用户头像" />
+    </div>
+    <div class="avatar avatar--md">
+      <img src="https://i.pravatar.cc/96?img=32" alt="用户头像" />
+    </div>
+    <div class="avatar avatar--md">
+      <img src="https://i.pravatar.cc/96?img=47" alt="用户头像" />
+    </div>
+  </div>
+<pre><span class="cmt">&lt;!-- 基本 HTML 结构 --&gt;</span>
+<span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="val">"avatar avatar--md"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;img</span> <span class="attr">src</span>=<span class="val">"photo.jpg"</span> <span class="attr">alt</span>=<span class="val">"用户头像"</span> <span class="tag">/&gt;</span>
+<span class="tag">&lt;/div&gt;</span></pre>
+</div>
+
+<!-- ========== 2. Size Variants ========== -->
+<h2>2. 尺寸变体</h2>
+<div class="demo-card">
+  <p class="desc">
+    提供三种预设尺寸，通过追加修饰类切换：
+  </p>
+  <table style="margin-bottom:1rem; border-collapse:collapse;">
+    <thead>
+      <tr style="text-align:left; border-bottom:2px solid #e5e7eb;">
+        <th style="padding:6px 24px 6px 0;">Class</th>
+        <th style="padding:6px 24px 6px 0;">尺寸</th>
+        <th style="padding:6px 0;">预览</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr style="border-bottom:1px solid #f3f4f6;">
+        <td style="padding:10px 24px 10px 0;"><code>.avatar--sm</code></td>
+        <td style="padding:10px 24px 10px 0;">32 × 32 px</td>
+        <td style="padding:10px 0;">
+          <div class="avatar avatar--sm">
+            <img src="https://i.pravatar.cc/64?img=5" alt="sm" />
+          </div>
+        </td>
+      </tr>
+      <tr style="border-bottom:1px solid #f3f4f6;">
+        <td style="padding:10px 24px 10px 0;"><code>.avatar--md</code></td>
+        <td style="padding:10px 24px 10px 0;">48 × 48 px</td>
+        <td style="padding:10px 0;">
+          <div class="avatar avatar--md">
+            <img src="https://i.pravatar.cc/96?img=5" alt="md" />
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <td style="padding:10px 24px 10px 0;"><code>.avatar--lg</code></td>
+        <td style="padding:10px 24px 10px 0;">72 × 72 px</td>
+        <td style="padding:10px 0;">
+          <div class="avatar avatar--lg">
+            <img src="https://i.pravatar.cc/144?img=5" alt="lg" />
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+<pre><span class="cmt">&lt;!-- 小尺寸 --&gt;</span>
+<span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="val">"avatar avatar--sm"</span><span class="tag">&gt;</span> <span class="tag">&lt;img</span> <span class="attr">src</span>=<span class="val">"..."</span> <span class="attr">alt</span>=<span class="val">""</span> <span class="tag">/&gt;</span> <span class="tag">&lt;/div&gt;</span>
+
+<span class="cmt">&lt;!-- 中尺寸（默认推荐） --&gt;</span>
+<span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="val">"avatar avatar--md"</span><span class="tag">&gt;</span> <span class="tag">&lt;img</span> <span class="attr">src</span>=<span class="val">"..."</span> <span class="attr">alt</span>=<span class="val">""</span> <span class="tag">/&gt;</span> <span class="tag">&lt;/div&gt;</span>
+
+<span class="cmt">&lt;!-- 大尺寸 --&gt;</span>
+<span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="val">"avatar avatar--lg"</span><span class="tag">&gt;</span> <span class="tag">&lt;img</span> <span class="attr">src</span>=<span class="val">"..."</span> <span class="attr">alt</span>=<span class="val">""</span> <span class="tag">/&gt;</span> <span class="tag">&lt;/div&gt;</span></pre>
+</div>
+
+<!-- ========== 3. Status Indicator ========== -->
+<h2>3. 在线状态指示器</h2>
+<div class="demo-card">
+  <p class="desc">
+    在 <code>.avatar</code> 容器内追加 <code>&lt;span class="avatar__status"&gt;</span> 元素，
+    并通过 <code>.avatar__status--online</code>（绿点）或
+    <code>.avatar__status--offline</code>（灰点）表示状态。
+    指示器自带白色边框，在任意底色上均清晰可辨。
+  </p>
+
+  <div class="demo-row">
+    <!-- Online -->
+    <div class="demo-col">
+      <div class="avatar avatar--md">
+        <img src="https://i.pravatar.cc/96?img=12" alt="在线用户" />
+        <span class="avatar__status avatar__status--online"></span>
+      </div>
+      <span class="label">在线</span>
+    </div>
+    <!-- Offline -->
+    <div class="demo-col">
+      <div class="avatar avatar--md">
+        <img src="https://i.pravatar.cc/96?img=32" alt="离线用户" />
+        <span class="avatar__status avatar__status--offline"></span>
+      </div>
+      <span class="label">离线</span>
+    </div>
+  </div>
+
+<pre><span class="cmt">&lt;!-- 在线状态（绿点） --&gt;</span>
+<span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="val">"avatar avatar--md"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;img</span> <span class="attr">src</span>=<span class="val">"photo.jpg"</span> <span class="attr">alt</span>=<span class="val">""</span> <span class="tag">/&gt;</span>
+  <span class="tag">&lt;span</span> <span class="attr">class</span>=<span class="val">"avatar__status avatar__status--online"</span><span class="tag">&gt;&lt;/span&gt;</span>
+<span class="tag">&lt;/div&gt;</span>
+
+<span class="cmt">&lt;!-- 离线状态（灰点） --&gt;</span>
+<span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="val">"avatar avatar--md"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;img</span> <span class="attr">src</span>=<span class="val">"photo.jpg"</span> <span class="attr">alt</span>=<span class="val">""</span> <span class="tag">/&gt;</span>
+  <span class="tag">&lt;span</span> <span class="attr">class</span>=<span class="val">"avatar__status avatar__status--offline"</span><span class="tag">&gt;&lt;/span&gt;</span>
+<span class="tag">&lt;/div&gt;</span></pre>
+</div>
+
+<!-- ========== 4. All Variants ========== -->
+<h2>4. 完整变体一览</h2>
+<div class="demo-card">
+  <p class="desc">三种尺寸 × 两种状态的全部组合：</p>
+  <div class="demo-row">
+    <!-- SM online -->
+    <div class="demo-col">
+      <div class="avatar avatar--sm">
+        <img src="https://i.pravatar.cc/64?img=8" alt="" />
+        <span class="avatar__status avatar__status--online"></span>
+      </div>
+      <span class="label">sm · 在线</span>
+    </div>
+    <!-- SM offline -->
+    <div class="demo-col">
+      <div class="avatar avatar--sm">
+        <img src="https://i.pravatar.cc/64?img=9" alt="" />
+        <span class="avatar__status avatar__status--offline"></span>
+      </div>
+      <span class="label">sm · 离线</span>
+    </div>
+    <!-- MD online -->
+    <div class="demo-col">
+      <div class="avatar avatar--md">
+        <img src="https://i.pravatar.cc/96?img=10" alt="" />
+        <span class="avatar__status avatar__status--online"></span>
+      </div>
+      <span class="label">md · 在线</span>
+    </div>
+    <!-- MD offline -->
+    <div class="demo-col">
+      <div class="avatar avatar--md">
+        <img src="https://i.pravatar.cc/96?img=11" alt="" />
+        <span class="avatar__status avatar__status--offline"></span>
+      </div>
+      <span class="label">md · 离线</span>
+    </div>
+    <!-- LG online -->
+    <div class="demo-col">
+      <div class="avatar avatar--lg">
+        <img src="https://i.pravatar.cc/144?img=13" alt="" />
+        <span class="avatar__status avatar__status--online"></span>
+      </div>
+      <span class="label">lg · 在线</span>
+    </div>
+    <!-- LG offline -->
+    <div class="demo-col">
+      <div class="avatar avatar--lg">
+        <img src="https://i.pravatar.cc/144?img=14" alt="" />
+        <span class="avatar__status avatar__status--offline"></span>
+      </div>
+      <span class="label">lg · 离线</span>
+    </div>
+  </div>
+</div>
+
+<!-- ========== 5. Dark Background ========== -->
+<h2>5. 深色背景适配</h2>
+<div class="demo-card">
+  <p class="desc">
+    状态指示器的白色边框（<code>border: 2px solid #fff</code>）确保在深色背景下同样清晰：
+  </p>
+  <div class="dark-bg">
+    <div class="avatar avatar--md">
+      <img src="https://i.pravatar.cc/96?img=15" alt="" />
+      <span class="avatar__status avatar__status--online"></span>
+    </div>
+    <div class="avatar avatar--md">
+      <img src="https://i.pravatar.cc/96?img=16" alt="" />
+      <span class="avatar__status avatar__status--offline"></span>
+    </div>
+    <div class="avatar avatar--lg">
+      <img src="https://i.pravatar.cc/144?img=17" alt="" />
+      <span class="avatar__status avatar__status--online"></span>
+    </div>
+  </div>
+</div>
+
+<!-- ========== 6. Class API Reference ========== -->
+<h2>6. Class API 速查</h2>
+<div class="demo-card">
+  <table style="width:100%; border-collapse:collapse;">
+    <thead>
+      <tr style="text-align:left; border-bottom:2px solid #e5e7eb;">
+        <th style="padding:8px 16px 8px 0;">Class</th>
+        <th style="padding:8px 16px 8px 0;">类型</th>
+        <th style="padding:8px 0;">说明</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr style="border-bottom:1px solid #f3f4f6;">
+        <td style="padding:8px 16px 8px 0;"><code>.avatar</code></td>
+        <td style="padding:8px 16px 8px 0;">基类</td>
+        <td style="padding:8px 0;">圆形容器，<code>overflow:hidden</code> + <code>border-radius:50%</code></td>
+      </tr>
+      <tr style="border-bottom:1px solid #f3f4f6;">
+        <td style="padding:8px 16px 8px 0;"><code>.avatar--sm</code></td>
+        <td style="padding:8px 16px 8px 0;">尺寸</td>
+        <td style="padding:8px 0;">32 × 32 px</td>
+      </tr>
+      <tr style="border-bottom:1px solid #f3f4f6;">
+        <td style="padding:8px 16px 8px 0;"><code>.avatar--md</code></td>
+        <td style="padding:8px 16px 8px 0;">尺寸</td>
+        <td style="padding:8px 0;">48 × 48 px</td>
+      </tr>
+      <tr style="border-bottom:1px solid #f3f4f6;">
+        <td style="padding:8px 16px 8px 0;"><code>.avatar--lg</code></td>
+        <td style="padding:8px 16px 8px 0;">尺寸</td>
+        <td style="padding:8px 0;">72 × 72 px</td>
+      </tr>
+      <tr style="border-bottom:1px solid #f3f4f6;">
+        <td style="padding:8px 16px 8px 0;"><code>.avatar__status</code></td>
+        <td style="padding:8px 16px 8px 0;">子元素</td>
+        <td style="padding:8px 0;">状态指示器圆点，定位于右下角，自带白色边框</td>
+      </tr>
+      <tr style="border-bottom:1px solid #f3f4f6;">
+        <td style="padding:8px 16px 8px 0;"><code>.avatar__status--online</code></td>
+        <td style="padding:8px 16px 8px 0;">状态</td>
+        <td style="padding:8px 0;">绿色（<code>#22c55e</code>），表示在线</td>
+      </tr>
+      <tr>
+        <td style="padding:8px 16px 8px 0;"><code>.avatar__status--offline</code></td>
+        <td style="padding:8px 16px 8px 0;">状态</td>
+        <td style="padding:8px 0;">灰色（<code>#9ca3af</code>），表示离线</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+</body>
+</html>
